@@ -3,19 +3,22 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>سياسة الخصوصية — أين ذهب راتبي؟ | Privacy Policy</title>
+  <title>أين ذهب راتبي؟ — نظّم راتبك ومصاريفك | سياسة الخصوصية</title>
+  <meta name="description" content="تطبيق أين ذهب راتبي؟ لتتبع الراتب والمصاريف اليومية وأهداف المدخرات بخصوصية تامة 100% على جهازك." />
   <style>
     :root {
       --primary: #1D4ED8;
+      --primary-dark: #1E40AF;
       --primary-soft: #EFF6FF;
       --bg: #F8FAFC;
       --surface: #FFFFFF;
       --text: #0F172A;
       --muted: #475569;
       --border: #E2E8F0;
-      --radius: 16px;
+      --radius: 18px;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Tajawal", Roboto, Arial, sans-serif;
       background: var(--bg);
@@ -24,7 +27,7 @@
       padding: 24px 16px 64px;
     }
     .container {
-      max-width: 820px;
+      max-width: 980px;
       margin: 0 auto;
     }
     .topbar {
@@ -61,6 +64,7 @@
       display: flex;
       align-items: center;
       gap: 10px;
+      flex-wrap: wrap;
     }
     .btn {
       border: 1px solid var(--border);
@@ -72,7 +76,7 @@
       font-weight: 600;
       cursor: pointer;
       text-decoration: none;
-      transition: background 0.15s, border-color 0.15s;
+      transition: background 0.15s, border-color 0.15s, color 0.15s;
     }
     .btn:hover {
       background: var(--primary-soft);
@@ -85,9 +89,121 @@
       border-color: var(--primary);
     }
     .btn-primary:hover {
-      background: #1E40AF;
+      background: var(--primary-dark);
       color: #FFFFFF;
     }
+
+    /* Showcase Hero + Screens Gallery */
+    .showcase {
+      background: linear-gradient(145deg, #1D4ED8 0%, #172554 55%, #0F172A 100%);
+      color: #FFFFFF;
+      border-radius: var(--radius);
+      padding: 36px 28px 34px;
+      margin-bottom: 28px;
+      box-shadow: 0 14px 36px rgba(15, 23, 42, 0.12);
+    }
+    .showcase-head {
+      text-align: center;
+      max-width: 680px;
+      margin: 0 auto 28px;
+    }
+    .showcase-pill {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      color: #DBEAFE;
+      font-size: 0.84rem;
+      font-weight: 700;
+      padding: 4px 14px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+    .showcase h2.hero-title {
+      color: #FFFFFF;
+      font-size: 1.85rem;
+      font-weight: 800;
+      margin: 0 0 8px;
+      line-height: 1.3;
+    }
+    .showcase p.hero-sub {
+      color: rgba(226, 232, 240, 0.9);
+      font-size: 0.98rem;
+      margin: 0;
+    }
+    .screens-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+    }
+    @media (max-width: 820px) {
+      .screens-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+      }
+    }
+    @media (max-width: 480px) {
+      .showcase { padding: 26px 16px 24px; }
+      .screens-grid {
+        display: flex;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        gap: 12px;
+        padding-bottom: 6px;
+      }
+      .screen-card {
+        flex: 0 0 72%;
+        scroll-snap-align: center;
+      }
+    }
+    .screen-card {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 16px;
+      padding: 8px;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+    .screen-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(255, 255, 255, 0.42);
+      box-shadow: 0 14px 28px rgba(2, 6, 23, 0.35);
+    }
+    .screen-card img {
+      width: 100%;
+      aspect-ratio: 9 / 16;
+      object-fit: cover;
+      border-radius: 11px;
+      display: block;
+    }
+    .screen-caption {
+      text-align: center;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: #E2E8F0;
+      margin-top: 8px;
+    }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.86);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 1000;
+      cursor: zoom-out;
+    }
+    .lightbox.hidden { display: none; }
+    .lightbox img {
+      max-height: 90vh;
+      max-width: 92vw;
+      border-radius: 16px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+    }
+
+    /* Privacy Card */
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -109,7 +225,7 @@
       margin-bottom: 12px;
     }
     h1 {
-      font-size: 1.9rem;
+      font-size: 1.85rem;
       font-weight: 800;
       margin-bottom: 6px;
     }
@@ -126,7 +242,7 @@
       margin: 20px 0 28px;
       font-size: 0.96rem;
     }
-    h2 {
+    .card h2 {
       font-size: 1.2rem;
       font-weight: 700;
       color: var(--text);
@@ -156,7 +272,6 @@
   <div class="container">
     <div class="topbar">
       <div class="brand">
-        <!-- Minimalist Royal Blue + White Wallet Icon -->
         <svg class="brand-icon" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
           <rect width="100" height="100" rx="22" fill="#1D4ED8"/>
           <path d="M28.5 22.5 h43 a4.5 4.5 0 0 1 4.5 4.5 v1.7 h-52 v-1.7 a4.5 4.5 0 0 1 4.5 -4.5 z" fill="#FFFFFF"/>
@@ -170,116 +285,159 @@
         </div>
       </div>
       <div class="nav-actions">
+        <a class="btn" href="#privacy" id="privacy-jump">سياسة الخصوصية</a>
         <a class="btn" href="terms.html" id="terms-link">شروط الاستخدام</a>
         <button class="btn btn-primary" id="lang-toggle" type="button">English</button>
       </div>
     </div>
 
-    <!-- ARABIC VERSION -->
-    <main class="card" id="content-ar" lang="ar" dir="rtl">
-      <span class="badge">سياسة الخصوصية</span>
-      <h1>سياسة الخصوصية لتطبيق «أين ذهب راتبي؟»</h1>
-      <p class="updated">آخر تحديث: 6 ديسمبر 2026</p>
-
-      <div class="highlight">
-        <strong>ملخص سريع:</strong> جميع بياناتك المالية (الراتب، المصاريف، أهداف المدخرات، السجل الشهري) تُحفظ <strong>محليًا على جهازك فقط</strong> ولا يتم إرسالها أو تخزينها على أي خادم خارجي خاص بنا. نستخدم Google AdMob فقط لعرض الإعلانات التي تدعم استمرار التطبيق مجانًا.
+    <!-- APP SCREENSHOTS SHOWCASE -->
+    <section class="showcase" aria-label="App Screenshots">
+      <div class="showcase-head">
+        <span class="showcase-pill" id="showcase-pill">لقطات من داخل التطبيق</span>
+        <h2 class="hero-title" id="showcase-title">نظّم راتبك ومصاريفك بوضوح تام</h2>
+        <p class="hero-sub" id="showcase-sub">تطبيق عربي بسيط وسريع لمتابعة دخلك، مصروفاتك اليومية، وأهداف ادخارك — يعمل بدون إنترنت وبخصوصية 100%.</p>
       </div>
 
-      <h2>1. المعلومات التي تدخلها داخل التطبيق</h2>
-      <p>لا يتطلب تطبيق «أين ذهب راتبي؟» إنشاء حساب أو تسجيل دخول أو تقديم اسمك أو بريدك الإلكتروني أو رقم هاتفك. جميع البيانات التي تدخلها — مثل الدخل الشهري، المصاريف، الفئات، وأهداف المدخرات — تُخزَّن محليًا على جهازك فقط عبر ذاكرة الجهاز المحلية.</p>
+      <div class="screens-grid">
+        <div class="screen-card" data-src="screens/screen_home.jpg">
+          <img src="screens/screen_home.jpg" alt="الرئيسية — لوحة التحكم" loading="lazy" />
+          <div class="screen-caption" data-ar="لوحة التحكم الرئيسية" data-en="Main Dashboard">لوحة التحكم الرئيسية</div>
+        </div>
+        <div class="screen-card" data-src="screens/screen_expenses.jpg">
+          <img src="screens/screen_expenses.jpg" alt="إضافة مصروف سريع" loading="lazy" />
+          <div class="screen-caption" data-ar="إضافة مصاريف وفئات عربية" data-en="Quick Expense Logging">إضافة مصاريف وفئات عربية</div>
+        </div>
+        <div class="screen-card" data-src="screens/screen_savings.jpg">
+          <img src="screens/screen_savings.jpg" alt="أهداف المدخرات" loading="lazy" />
+          <div class="screen-caption" data-ar="أهداف المدخرات" data-en="Savings Goals">أهداف المدخرات</div>
+        </div>
+        <div class="screen-card" data-src="screens/screen_history.jpg">
+          <img src="screens/screen_history.jpg" alt="السجل وأعلى الفئات إنفاقًا" loading="lazy" />
+          <div class="screen-caption" data-ar="السجل والتحليلات الشهرية" data-en="History &amp; Analytics">السجل والتحليلات الشهرية</div>
+        </div>
+      </div>
+    </section>
 
-      <h2>2. الإعلانات وخدمات الطرف الثالث (Google AdMob)</h2>
-      <p>يستخدم التطبيق خدمة <strong>Google AdMob</strong> لعرض الإعلانات. قد تجمع حزمة AdMob تلقائيًا بعض البيانات الفنية غير الشخصية (أو المعرّفات الإعلانية) لتقديم الإعلانات وقياس أدائها والحد من الاحتيال، وتشمل:</p>
-      <ul>
-        <li>معرّف الإعلانات الخاص بالجهاز (Advertising ID).</li>
-        <li>الموقع الجغرافي التقريبي (على مستوى المدينة/الدولة عبر عنوان IP).</li>
-        <li>بيانات التشخيص والأداء وتفاعل المستخدم مع الإعلانات.</li>
-      </ul>
-      <p>تُشفَّر جميع البيانات التي تنقلها حزمة Google AdMob أثناء النقل. يمكنك الاطلاع على سياسة خصوصية Google وإدارة تفضيلات الإعلانات عبر الروابط التالية:</p>
-      <ul>
-        <li><a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">سياسة خصوصية Google</a></li>
-        <li><a href="https://adssettings.google.com/" target="_blank" rel="noopener noreferrer">إعدادات إعلانات Google</a></li>
-      </ul>
+    <!-- ARABIC PRIVACY POLICY -->
+    <main class="card" id="privacy" lang="ar" dir="rtl">
+      <div id="content-ar">
+        <span class="badge">سياسة الخصوصية</span>
+        <h1>سياسة الخصوصية لتطبيق «أين ذهب راتبي؟»</h1>
+        <p class="updated">آخر تحديث: 6 ديسمبر 2026</p>
 
-      <h2>3. الإشعارات المحلية</h2>
-      <p>إذا قمت بتفعيل الإشعارات اختياريًا من شاشة الإعدادات، يستخدم التطبيق إذن الإشعارات (<code>POST_NOTIFICATIONS</code>) لجدولة تذكيرات يومية محلية على جهازك فقط لتذكيرك بتسجيل مصاريفك. يمكنك تعطيلها في أي وقت من إعدادات جهازك.</p>
+        <div class="highlight">
+          <strong>ملخص سريع:</strong> جميع بياناتك المالية (الراتب، المصاريف، أهداف المدخرات، السجل الشهري) تُحفظ <strong>محليًا على جهازك فقط</strong> ولا يتم إرسالها أو تخزينها على أي خادم خارجي خاص بنا. نستخدم Google AdMob فقط لعرض الإعلانات التي تدعم استمرار التطبيق مجانًا.
+        </div>
 
-      <h2>4. حذف بياناتك والتحكم بها</h2>
-      <p>بما أن بياناتك المالية محفوظة محليًا على جهازك فقط، يمكنك حذف جميع بياناتك بشكل دائم وفوري في أي وقت عبر:</p>
-      <ul>
-        <li>الانتقال إلى <strong>الإعدادات ← حذف جميع البيانات</strong> داخل التطبيق.</li>
-        <li>أو إلغاء تثبيت التطبيق من جهازك، مما يؤدي إلى مسح جميع البيانات المحلية تلقائيًا.</li>
-      </ul>
+        <h2>1. المعلومات التي تدخلها داخل التطبيق</h2>
+        <p>لا يتطلب تطبيق «أين ذهب راتبي؟» إنشاء حساب أو تسجيل دخول أو تقديم اسمك أو بريدك الإلكتروني أو رقم هاتفك. جميع البيانات التي تدخلها — مثل الدخل الشهري، المصاريف، الفئات، وأهداف المدخرات — تُخزَّن محليًا على جهازك فقط عبر ذاكرة الجهاز المحلية.</p>
 
-      <h2>5. خصوصية الأطفال</h2>
-      <p>التطبيق غير موجّه للأطفال دون سن 13 عامًا، ولا نجمع عن قصد أي معلومات شخصية من الأطفال.</p>
+        <h2>2. الإعلانات وخدمات الطرف الثالث (Google AdMob)</h2>
+        <p>يستخدم التطبيق خدمة <strong>Google AdMob</strong> لعرض الإعلانات. قد تجمع حزمة AdMob تلقائيًا بعض البيانات الفنية غير الشخصية (أو المعرّفات الإعلانية) لتقديم الإعلانات وقياس أدائها والحد من الاحتيال، وتشمل:</p>
+        <ul>
+          <li>معرّف الإعلانات الخاص بالجهاز (Advertising ID).</li>
+          <li>الموقع الجغرافي التقريبي (على مستوى المدينة/الدولة عبر عنوان IP).</li>
+          <li>بيانات التشخيص والأداء وتفاعل المستخدم مع الإعلانات.</li>
+        </ul>
+        <p>تُشفَّر جميع البيانات التي تنقلها حزمة Google AdMob أثناء النقل. يمكنك الاطلاع على سياسة خصوصية Google وإدارة تفضيلات الإعلانات عبر الروابط التالية:</p>
+        <ul>
+          <li><a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">سياسة خصوصية Google</a></li>
+          <li><a href="https://adssettings.google.com/" target="_blank" rel="noopener noreferrer">إعدادات إعلانات Google</a></li>
+        </ul>
 
-      <h2>6. التعديلات على سياسة الخصوصية</h2>
-      <p>قد نقوم بتحديث سياسة الخصوصية هذه من وقت لآخر. سيتم نشر أي تحديث على هذه الصفحة مع تعديل تاريخ «آخر تحديث» في الأعلى.</p>
+        <h2>3. الإشعارات المحلية</h2>
+        <p>إذا قمت بتفعيل الإشعارات اختياريًا من شاشة الإعدادات، يستخدم التطبيق إذن الإشعارات (<code>POST_NOTIFICATIONS</code>) لجدولة تذكيرات يومية محلية على جهازك فقط لتذكيرك بتسجيل مصاريفك. يمكنك تعطيلها في أي وقت من إعدادات جهازك.</p>
 
-      <h2>7. تواصل معنا</h2>
-      <p>إذا كانت لديك أي أسئلة أو استفسارات حول سياسة الخصوصية هذه، يمكنك التواصل معنا عبر البريد الإلكتروني:</p>
-      <p><a href="mailto:abderrafi.kez@gmail.com">abderrafi.kez@gmail.com</a></p>
-    </main>
+        <h2>4. حذف بياناتك والتحكم بها</h2>
+        <p>بما أن بياناتك المالية محفوظة محليًا على جهازك فقط، يمكنك حذف جميع بياناتك بشكل دائم وفوري في أي وقت عبر:</p>
+        <ul>
+          <li>الانتقال إلى <strong>الإعدادات ← حذف جميع البيانات</strong> داخل التطبيق.</li>
+          <li>أو إلغاء تثبيت التطبيق من جهازك، مما يؤدي إلى مسح جميع البيانات المحلية تلقائيًا.</li>
+        </ul>
 
-    <!-- ENGLISH VERSION -->
-    <main class="card hidden" id="content-en" lang="en" dir="ltr">
-      <span class="badge">Privacy Policy</span>
-      <h1>Privacy Policy for «أين ذهب راتبي؟» (Income Tracker)</h1>
-      <p class="updated">Last updated: December 6, 2026</p>
+        <h2>5. خصوصية الأطفال</h2>
+        <p>التطبيق غير موجّه للأطفال دون سن 13 عامًا، ولا نجمع عن قصد أي معلومات شخصية من الأطفال.</p>
 
-      <div class="highlight">
-        <strong>Summary:</strong> All financial data you enter (monthly salary, expenses, savings goals, and history) is stored <strong>100% locally on your device</strong> and is never uploaded to our servers. We only use Google AdMob to display ads that keep the app free.
+        <h2>6. التعديلات على سياسة الخصوصية</h2>
+        <p>قد نقوم بتحديث سياسة الخصوصية هذه من وقت لآخر. سيتم نشر أي تحديث على هذه الصفحة مع تعديل تاريخ «آخر تحديث» في الأعلى.</p>
+
+        <h2>7. تواصل معنا</h2>
+        <p>إذا كانت لديك أي أسئلة أو استفسارات حول سياسة الخصوصية هذه، يمكنك التواصل معنا عبر البريد الإلكتروني:</p>
+        <p><a href="mailto:abderrafi.kez@gmail.com">abderrafi.kez@gmail.com</a></p>
       </div>
 
-      <h2>1. Data You Enter in the App</h2>
-      <p>The app does not require account registration, login, or personal details such as your name, email address, or phone number. All financial entries (salary, expenses, categories, and savings goals) remain stored locally on your device.</p>
+      <!-- ENGLISH PRIVACY POLICY -->
+      <div id="content-en" class="hidden" lang="en" dir="ltr">
+        <span class="badge">Privacy Policy</span>
+        <h1>Privacy Policy for «أين ذهب راتبي؟» (Income Tracker)</h1>
+        <p class="updated">Last updated: December 6, 2026</p>
 
-      <h2>2. Advertising &amp; Third-Party Services (Google AdMob)</h2>
-      <p>This app uses <strong>Google AdMob</strong> to serve banner and interstitial ads. The Google Mobile Ads SDK may automatically collect and share certain technical data to deliver and measure ads and prevent fraud, including:</p>
-      <ul>
-        <li>Device or other IDs (Android Advertising ID).</li>
-        <li>Approximate location (derived from IP address).</li>
-        <li>App interactions with ads and crash/performance diagnostics.</li>
-      </ul>
-      <p>All data transmitted by Google AdMob is encrypted in transit. You can review Google's Privacy Policy and manage ad personalization here:</p>
-      <ul>
-        <li><a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google Privacy Policy</a></li>
-        <li><a href="https://adssettings.google.com/" target="_blank" rel="noopener noreferrer">Google Ad Settings</a></li>
-      </ul>
+        <div class="highlight">
+          <strong>Summary:</strong> All financial data you enter (monthly salary, expenses, savings goals, and history) is stored <strong>100% locally on your device</strong> and is never uploaded to our servers. We only use Google AdMob to display ads that keep the app free.
+        </div>
 
-      <h2>3. Local Notifications</h2>
-      <p>If you optionally enable reminders in Settings, the app uses the <code>POST_NOTIFICATIONS</code> permission solely to schedule local on-device daily budget reminders. You can revoke this permission anytime in Android device settings.</p>
+        <h2>1. Data You Enter in the App</h2>
+        <p>The app does not require account registration, login, or personal details such as your name, email address, or phone number. All financial entries (salary, expenses, categories, and savings goals) remain stored locally on your device.</p>
 
-      <h2>4. Data Deletion &amp; Control</h2>
-      <p>Because your financial data is stored solely on your device, you have complete control and can permanently delete all data at any time by:</p>
-      <ul>
-        <li>Opening <strong>Settings → Delete All Data</strong> inside the app; or</li>
-        <li>Uninstalling the app from your device, which deletes all local storage.</li>
-      </ul>
+        <h2>2. Advertising &amp; Third-Party Services (Google AdMob)</h2>
+        <p>This app uses <strong>Google AdMob</strong> to serve banner and interstitial ads. The Google Mobile Ads SDK may automatically collect and share certain technical data to deliver and measure ads and prevent fraud, including:</p>
+        <ul>
+          <li>Device or other IDs (Android Advertising ID).</li>
+          <li>Approximate location (derived from IP address).</li>
+          <li>App interactions with ads and crash/performance diagnostics.</li>
+        </ul>
+        <p>All data transmitted by Google AdMob is encrypted in transit. You can review Google's Privacy Policy and manage ad personalization here:</p>
+        <ul>
+          <li><a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google Privacy Policy</a></li>
+          <li><a href="https://adssettings.google.com/" target="_blank" rel="noopener noreferrer">Google Ad Settings</a></li>
+        </ul>
 
-      <h2>5. Children's Privacy</h2>
-      <p>This application is intended for a general audience and is not directed to children under the age of 13. We do not knowingly collect personal information from children.</p>
+        <h2>3. Local Notifications</h2>
+        <p>If you optionally enable reminders in Settings, the app uses the <code>POST_NOTIFICATIONS</code> permission solely to schedule local on-device daily budget reminders. You can revoke this permission anytime in Android device settings.</p>
 
-      <h2>6. Changes to This Policy</h2>
-      <p>We may update this Privacy Policy from time to time. Any changes will be posted on this page with an updated revision date.</p>
+        <h2>4. Data Deletion &amp; Control</h2>
+        <p>Because your financial data is stored solely on your device, you have complete control and can permanently delete all data at any time by:</p>
+        <ul>
+          <li>Opening <strong>Settings → Delete All Data</strong> inside the app; or</li>
+          <li>Uninstalling the app from your device, which deletes all local storage.</li>
+        </ul>
 
-      <h2>7. Contact Us</h2>
-      <p>If you have any questions about this Privacy Policy, please contact us at:</p>
-      <p><a href="mailto:abderrafi.kez@gmail.com">abderrafi.kez@gmail.com</a></p>
+        <h2>5. Children's Privacy</h2>
+        <p>This application is intended for a general audience and is not directed to children under the age of 13. We do not knowingly collect personal information from children.</p>
+
+        <h2>6. Changes to This Policy</h2>
+        <p>We may update this Privacy Policy from time to time. Any changes will be posted on this page with an updated revision date.</p>
+
+        <h2>7. Contact Us</h2>
+        <p>If you have any questions about this Privacy Policy, please contact us at:</p>
+        <p><a href="mailto:abderrafi.kez@gmail.com">abderrafi.kez@gmail.com</a></p>
+      </div>
     </main>
 
     <footer>
-      &copy; 2026 أين ذهب راتبي؟ (IncomeApp) — All rights reserved.
+      &copy; 2026 أين ذهب راتبي؟ (IncomeApp) &middot;
+      <a href="https://akezann.github.io/income-tracker-kez/">سياسة الخصوصية</a> &middot;
+      <a href="https://akezann.github.io/income-tracker-kez/terms.html">شروط الاستخدام</a>
     </footer>
+  </div>
+
+  <!-- Lightbox Modal for Full-Size Screenshot Preview -->
+  <div class="lightbox hidden" id="lightbox" role="dialog" aria-modal="true">
+    <img id="lightbox-img" src="" alt="Screenshot preview" />
   </div>
 
   <script>
     const btn = document.getElementById('lang-toggle');
     const ar = document.getElementById('content-ar');
     const en = document.getElementById('content-en');
+    const privacyJump = document.getElementById('privacy-jump');
     const termsLink = document.getElementById('terms-link');
     const brandName = document.getElementById('brand-name');
+    const showcasePill = document.getElementById('showcase-pill');
+    const showcaseTitle = document.getElementById('showcase-title');
+    const showcaseSub = document.getElementById('showcase-sub');
+    const captions = document.querySelectorAll('.screen-caption');
     let isArabic = true;
 
     btn.addEventListener('click', () => {
@@ -289,8 +447,33 @@
       ar.classList.toggle('hidden', !isArabic);
       en.classList.toggle('hidden', isArabic);
       btn.textContent = isArabic ? 'English' : 'العربية';
+      privacyJump.textContent = isArabic ? 'سياسة الخصوصية' : 'Privacy Policy';
       termsLink.textContent = isArabic ? 'شروط الاستخدام' : 'Terms of Service';
       brandName.textContent = isArabic ? 'أين ذهب راتبي؟' : 'Where Did My Salary Go?';
+      showcasePill.textContent = isArabic ? 'لقطات من داخل التطبيق' : 'App Preview';
+      showcaseTitle.textContent = isArabic
+        ? 'نظّم راتبك ومصاريفك بوضوح تام'
+        : 'Manage Your Salary & Expenses Clearly';
+      showcaseSub.textContent = isArabic
+        ? 'تطبيق عربي بسيط وسريع لمتابعة دخلك، مصروفاتك اليومية، وأهداف ادخارك — يعمل بدون إنترنت وبخصوصية 100%.'
+        : 'A fast, clean personal finance app to track your income, daily expenses, and savings goals — 100% offline & private.';
+      captions.forEach((el) => {
+        el.textContent = isArabic ? el.dataset.ar : el.dataset.en;
+      });
+    });
+
+    // Click any screen card to zoom
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightbox-img');
+    document.querySelectorAll('.screen-card').forEach((card) => {
+      card.addEventListener('click', () => {
+        lightboxImg.src = card.dataset.src;
+        lightbox.classList.remove('hidden');
+      });
+    });
+    lightbox.addEventListener('click', () => lightbox.classList.add('hidden'));
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') lightbox.classList.add('hidden');
     });
   </script>
 </body>
